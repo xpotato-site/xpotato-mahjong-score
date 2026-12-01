@@ -23,9 +23,14 @@
 ## 構成と再ビルド
 - `src/`: 正本のHTML・CSS・計算・画面操作。 `tests/`: モデルと実ブラウザ。
 - `docs/adr/`: 判断理由、対象と制約。 `skills/design-score-calculators/`: 他の計算ツールに転用する判断基準。
-- `dist/`: 配布する静的ファイルのみ。 `node scripts/build.mjs` で再生成。 `node scripts/build.mjs --check` で4ファイルの一致と余計なファイルがないことを検証。
+- `dist/`: 配布する静的ファイルのみ。 `node scripts/build.mjs` で再生成。 `node scripts/build.mjs --check` で計算器4ファイルと早見表3ファイルの一致と余計なファイルがないことを検証。
 
 ## ダウンロードして使う
 `offline/mahjong-score.html`（符と翻から支払い点を計算）または `offline/mahjong-fu.html`（面子・待ちなどから符を積算）をブラウザで開く。画像・ログイン・通信は不要。手役・和了形の自動判定は対象外。iOS「ファイル」のクイックルックは未検証。
 
 `node scripts/offline.mjs` で単一ファイルを生成。`CHROME_BIN=/path/to/chromium PLAYWRIGHT_PATH=/path/to/playwright node tests/offline.cjs` で、ネットワークを切ったChromiumでローカルファイルから再計算できることを検証する。サーバー版の `dist/` は変更しない。
+
+## 印刷用早見表
+計算器の「点数早見表（A4印刷用）」から開きます。切り上げ満貫と数え役満を個別に選び、「印刷」でA4縦・倍率100%にします。ブラウザがページ番号やURLを付け足す場合は、ヘッダーとフッターをオフにしてください。紙面に選択ルールが残り、本場・供託は含みません。既存の計算器や単一HTML版の設定は変わりません。
+
+`node scripts/build.mjs` 後、Playwright・Chromium・Poppler（`pdfinfo` と `pdftotext`）のある環境で `CHROME_BIN=/path/to/chromium PLAYWRIGHT_PATH=/path/to/playwright node tests/quick-table-browser.cjs`。自動生成PDFは試験用で、配布ソースには含めません。
