@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f7"><title>麻雀の支払い点計算｜Xpotato</title><meta name="description" content="四人麻雀の符と翻から、ロンとツモの支払いを計算。本場と供託の内訳、同じ手で親と子の点の違いを確認できます。"><link rel="stylesheet" href="style.css"></head>
+<body><main class="mj"><header><a href="../" class="home">Xpotato</a><h1>麻雀の支払い点計算</h1><p>四人打ちの符と翻から、誰が何点払うかを確認します。</p></header>
+<nav class="jump" aria-label="画面内の移動"><a href="#settings">条件を変える</a><a href="#resultTitle">支払いを見る</a></nav><div class="desk"><section aria-labelledby="settings"><h2 id="settings" tabindex="-1">和了条件</h2><form id="form">
+<fieldset><legend>和了者</legend><div class="pair"><label><input type="radio" name="seat" value="child" checked>子</label><label><input type="radio" name="seat" value="dealer">親</label></div></fieldset>
+<fieldset><legend>和了方法</legend><div class="pair"><label><input type="radio" name="win" value="ron" checked>ロン</label><label><input type="radio" name="win" value="tsumo">ツモ</label></div></fieldset>
+<div class="inputs"><label>翻数<select name="han" id="han"></select></label><label>符<select name="fu" id="fu"></select></label><label>本場<input id="honba" name="honba" type="number" inputmode="numeric" min="0" max="99" step="1" value="0"></label><label>供託リーチ棒（本）<input id="sticks" name="sticks" type="number" inputmode="numeric" min="0" max="99" step="1" value="0"></label></div>
+<details><summary>卓のルール</summary><div class="options"><label><input type="checkbox" name="kiriage" checked>切り上げ満貫</label><label><input type="checkbox" name="kazoe">13翻以上を数え役満にする</label><p>初期値は切り上げあり、数え役満なし。役満は翻数欄から選びます。</p></div></details></form></section>
+<section class="result" aria-labelledby="resultTitle"><h2 id="resultTitle" tabindex="-1">支払い</h2>
+<div aria-live="polite" aria-atomic="true" id="live"><p id="condition"></p><dl id="payers"></dl><div class="sum"><span>和了者の受取</span><strong id="total"></strong></div><p id="breakdown"></p><p id="invalid" hidden></p></div>
+<details id="comparison"><summary>同じ符の早見表</summary><p id="compareCaption"></p><dl id="compareRows"></dl></details><details id="math"><summary>計算の内訳</summary><div id="work"></div></details>
+</section></div>
+<footer><details><summary>対象と計算ルール</summary><p>役と符の自動判定はしません。役を含む翻数を入力し、ドラは加えて構いません。場ゾロの2翻は入力しません。包・複数人のロン・三人麻雀は対象外です。</p>
+<p>供託は場から受け取る点棒です。受取額には含みますが、他家の支払いには足しません。本人が先に出した立直棒の差し引きや半荘の収支は計算しません。</p>
+<p>参照：<a href="https://npm2001.com/about/regulations/" rel="noreferrer">日本プロ麻雀協会 競技規定</a>（第18・32・42〜45条）、<a href="https://npm2001.com/about/rule/" rel="noreferrer">同協会 公式ルール</a>。13翻以上を役満とする別ルールの例：<a href="https://st.ncjapan.co.jp/ncjapan/ncsoft/jannyumon/v_haipai/pdf/score.pdf" rel="noreferrer">雀龍門の点数早見表（PDF）</a>。</p></details></footer>
+<noscript>計算にはJavaScriptを有効にしてください。</noscript></main><script type="module" src="app.mjs"></script></body></html>
