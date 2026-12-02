@@ -107,6 +107,7 @@ function render() {
   const rules = { kiriage: kiriageInput.checked, kazoe: kazoeInput.checked };
   for (const update of updates) update(rules);
   ruleHeading.textContent = '切り上げ満貫 ' + (rules.kiriage ? 'ON' : 'OFF') + '　数え役満 ' + (rules.kazoe ? 'ON' : 'OFF');
+  document.getElementById('screen-rules').textContent = ruleHeading.textContent;
 }
 
 kiriageInput.checked = DEFAULT.kiriage;
@@ -115,5 +116,17 @@ render();
 kiriageInput.addEventListener('change', render);
 kazoeInput.addEventListener('change', render);
 document.getElementById('print-sheet').addEventListener('click', () => window.print());
+for (const link of document.querySelectorAll('.table-index a')) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // Let the native fragment jump finish before focusing and aligning the caption.
+    requestAnimationFrame(() => {
+      if (event.defaultPrevented || location.hash !== link.hash) return;
+      const caption = document.getElementById(link.hash.slice(1)).caption;
+      caption.focus({ preventScroll: true });
+      caption.scrollIntoView({ block: 'start' });
+    });
+  });
+}
 document.getElementById('sheet').hidden = false;
 document.getElementById('settings').hidden = false;

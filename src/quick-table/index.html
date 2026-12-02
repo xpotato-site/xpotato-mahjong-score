@@ -12,28 +12,39 @@
     <nav class="screen-only" aria-label="関連ページ"><a href="../index.html">麻雀の支払い点計算に戻る</a></nav>
     <header>
       <p class="brand">Xpotato</p>
-      <h1>四人麻雀 点数早見表<small id="selected-rules" aria-live="polite" aria-atomic="true"></small></h1>
+      <h1>四人麻雀 点数早見表<small class="print-only" id="selected-rules" aria-live="polite" aria-atomic="true"></small></h1>
     </header>
-    <fieldset id="settings" class="screen-only" hidden>
-      <legend>表示・印刷設定</legend>
-      <div class="controls">
-        <label><input id="kiriage" type="checkbox">切り上げ満貫</label>
-        <label><input id="kazoe" type="checkbox">数え役満（13翻以上）</label>
-        <button id="print-sheet" type="button">印刷</button>
-      </div>
-    </fieldset>
     <noscript><p>点数表の表示と印刷には、JavaScriptを有効にしてページを再読み込みしてください。</p></noscript>
     <div id="sheet" hidden>
-      <p class="legend" id="payment-legend"><strong>単位は点。本場・供託を除く。</strong>ロンは放銃者の支払い、親ツモは子1人あたりの支払い。子ツモは「子1人／親1人」の順（2段表示では上から）。「—」は成立しない組み合わせ。</p>
+      <details id="settings" class="screen-only" hidden>
+        <summary><strong>ルール設定</strong> <span id="screen-rules" aria-live="polite" aria-atomic="true"></span></summary>
+        <fieldset>
+          <legend>表示・印刷設定</legend>
+          <div class="controls">
+            <label><input id="kiriage" type="checkbox">切り上げ満貫</label>
+            <label><input id="kazoe" type="checkbox">数え役満（13翻以上）</label>
+          </div>
+        </fieldset>
+        <p>ロンは放銃者の支払い、親ツモは子1人あたりの支払い。子ツモは「子1人／親1人」の順（2段表示では上から）。「—」は成立しない組み合わせ。</p>
+        <p>翻数は場ゾロの2翻を除きます。役として成立する役満は別扱いです。</p>
+      </details>
+      <nav class="screen-only table-index" aria-label="点数表の索引">
+        <a href="#child-ron">子ロン</a>
+        <a href="#child-tsumo">子ツモ</a>
+        <a href="#dealer-ron">親ロン</a>
+        <a href="#dealer-tsumo">親ツモ</a>
+      </nav>
+      <p class="legend" id="payment-legend"><strong>単位は点。本場・供託を除く。</strong><span class="print-only">ロンは放銃者の支払い、親ツモは子1人あたりの支払い。子ツモは「子1人／親1人」の順（2段表示では上から）。「—」は成立しない組み合わせ。</span></p>
       <div class="matrix-grid">
-        <table id="child-ron" data-seat="child" data-win="ron" aria-describedby="payment-legend"><caption><strong>子ロン</strong><span>放銃者1人</span></caption></table>
-        <table id="child-tsumo" data-seat="child" data-win="tsumo" aria-describedby="payment-legend"><caption><strong>子ツモ</strong><span>子1人／親1人</span></caption></table>
-        <table id="dealer-ron" data-seat="dealer" data-win="ron" aria-describedby="payment-legend"><caption><strong>親ロン</strong><span>放銃者1人</span></caption></table>
-        <table id="dealer-tsumo" data-seat="dealer" data-win="tsumo" aria-describedby="payment-legend"><caption><strong>親ツモ</strong><span>子1人あたり</span></caption></table>
+        <table id="child-ron" data-seat="child" data-win="ron" aria-describedby="payment-legend"><caption tabindex="-1"><strong>子ロン</strong><span>放銃者1人</span></caption></table>
+        <table id="child-tsumo" data-seat="child" data-win="tsumo" aria-describedby="payment-legend"><caption tabindex="-1"><strong>子ツモ</strong><span>子1人／親1人</span></caption></table>
+        <table id="dealer-ron" data-seat="dealer" data-win="ron" aria-describedby="payment-legend"><caption tabindex="-1"><strong>親ロン</strong><span>放銃者1人</span></caption></table>
+        <table id="dealer-tsumo" data-seat="dealer" data-win="tsumo" aria-describedby="payment-legend"><caption tabindex="-1"><strong>親ツモ</strong><span>子1人あたり</span></caption></table>
       </div>
       <table id="limits" class="summary" aria-describedby="payment-legend"><caption>5翻以上の支払い</caption></table>
       <table id="kiriage-comparison" class="summary" aria-describedby="payment-legend"><caption>30符4翻・60符3翻の切り上げ満貫</caption></table>
-      <p class="note">翻数は場ゾロの2翻を除きます。役として成立する役満は別扱いです。</p>
+      <p class="note print-only">翻数は場ゾロの2翻を除きます。役として成立する役満は別扱いです。</p>
+      <button class="screen-only" id="print-sheet" type="button">A4で印刷</button>
     </div>
   </main>
   <script type="module" src="app.mjs"></script>

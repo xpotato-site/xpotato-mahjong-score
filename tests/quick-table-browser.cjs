@@ -95,6 +95,26 @@ const key=(seat,win)=>seat+'-'+win;
      assert.equal(await row.locator('td[data-seat="dealer"][data-win="ron"]').innerText(),value);
    }
    await validate(true,false);
+   const lookup='#child-ron tr[data-fu="30"] td[data-han="4"]';
+   const first=await page.locator(lookup).boundingBox();
+   assert.ok(first?.y>=0 && first.y+first.height<=820,'default child Ron remains visible without a click');
+   assert.equal(await page.evaluate(()=>window.scrollY),0);
+   assert.equal(await page.locator(lookup).textContent(),'8,000');
+   assert.ok(await page.locator('#settings').evaluate(e=>!e.open),'rules initially collapsed');
+   const nav=page.locator('.table-index');
+   assert.equal(await nav.locator('a').count(),4);
+   for(const [table,amount] of [['child-ron','8,000'],['child-tsumo','2,000/4,000'],['dealer-ron','12,000'],['dealer-tsumo','4,000']]){
+    await page.evaluate(()=>window.scrollTo(0,0));
+    const link=nav.locator('a[href="#'+table+'"]');
+    assert.ok((await link.boundingBox()).height>=44);
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(id=>document.activeElement===document.getElementById(id).caption,table);
+    const visible=await page.locator('#'+table+' tr[data-fu="30"] td[data-han="4"]').boundingBox();
+    assert.ok(visible.y>=0 && visible.y+visible.height<=820,table);
+    assert.equal(await page.locator('#'+table+' tr[data-fu="30"] td[data-han="4"]').textContent(),amount);
+   }
+   await page.evaluate(()=>window.scrollTo(0,0));
    const fixedHeading=page.locator('#child-ron thead th').first();
    await page.locator('#child-ron tbody tr').nth(5).evaluate(row=>{
      window.scrollTo(0,row.getBoundingClientRect().top+window.scrollY);
@@ -102,11 +122,12 @@ const key=(seat,win)=>seat+'-'+win;
    assert.ok(Math.abs((await fixedHeading.boundingBox()).y)<2,'screen heading follows the table scroll');
    await page.evaluate(()=>window.scrollTo(0,0));
    const a=page.locator('input[type=checkbox]').nth(0), b=page.locator('input[type=checkbox]').nth(1);
+   await page.locator('#settings summary').click();
    await a.uncheck(); await b.check();
    await validate(false,true);
    assert.equal(await topChildRon.innerText(),'32,000');
    assert.match(await page.locator('#limits tbody tr[data-han="13"] th').innerText(),/数え役満/);
-   assert.match(await page.locator('#selected-rules').innerText(),/切り上げ満貫 OFF\s+数え役満 ON/);
+   assert.match(await page.locator('#screen-rules').innerText(),/切り上げ満貫 OFF\s+数え役満 ON/);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
    await page.getByRole('button',{name:/印刷/}).click();
    assert.equal(await page.evaluate(()=>window.__printed),1);
