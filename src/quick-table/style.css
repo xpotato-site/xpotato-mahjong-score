@@ -38,22 +38,58 @@ td { white-space: nowrap; }
 .note { margin-bottom: 0; }
 
 @media screen {
+  .print-only { display: none; }
+  main { padding-top: .25rem; }
+  main > nav { margin: 0; }
+  main > nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  #settings { margin: .25rem 0 .5rem; }
+  #settings summary { min-height: 44px; padding: .65rem .25rem; cursor: pointer; }
+  #screen-rules { display: inline-block; max-width: 100%; font-size: .875rem; }
+  #settings fieldset { margin: .25rem 0; }
+  #settings p { margin: .5rem 0; font-size: .9rem; }
+  .table-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .375rem; margin: 0; }
+  .table-index a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .25rem;
+    border: 1px solid #526771;
+    border-radius: .2rem;
+    font-weight: 700;
+  }
+  .legend { margin: .5rem 0; }
+  .matrix-grid caption { scroll-margin-block-start: .5rem; }
+  .matrix-grid caption:focus { outline: 3px solid #246283; outline-offset: 2px; }
   :where(main) :focus-visible { position: relative; z-index: 1; }
   :is(.matrix-grid, .summary) thead { position: sticky; top: 0; }
   :is(.matrix-grid, .summary) thead th {
     background-color: var(--bt-surface, white);
     box-shadow: inset 0 -2px #555, inset 0 0 0 1px #999;
   }
+  thead th:first-child, tbody th[scope="row"] { border-right: 2px solid #555; }
+  tbody th[scope="row"] { background: #f2f4f5; }
+  td { padding-inline-end: .3em; text-align: right; }
+  #print-sheet { margin-top: 1rem; }
 }
 
 @media screen and (min-width: 49rem) {
+  main { max-width: 75rem; }
   .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (width < 75rem) {
+  td[data-seat="child"][data-win="tsumo"] { white-space: normal; }
+  .parent-share { display: inline-block; white-space: nowrap; }
 }
 
 @media screen and (max-width: 30rem) {
   table { font-size: .875rem; }
   .parent-share, .detail { display: block; }
   .controls { column-gap: .75rem; }
+}
+
+@media screen and (width < 18.75rem) {
+  .table-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @page { size: A4 portrait; margin: 9mm; }
